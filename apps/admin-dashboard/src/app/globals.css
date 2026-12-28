@@ -1,0 +1,12 @@
+@import "tailwindcss";
+body {
+  background-color: #F4F7F3;
+  color: #202820;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+.ops-card {
+  background: #ffffff;
+  border: 1px solid #E1E9DF;
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 12px -6px rgba(32, 40, 32, 0.08);
+}
