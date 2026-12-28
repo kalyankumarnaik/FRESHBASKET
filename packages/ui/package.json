@@ -1,0 +1,29 @@
+{
+  "name": "@freshbasket/ui",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./motion": "./src/motion.tsx",
+    "./brand": "./src/brand.tsx",
+    "./utils": "./src/utils.ts"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.0.2"
+  },
+  "peerDependencies": {
+    "framer-motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@freshbasket/config": "workspace:*",
+    "@types/react": "^19.0.8",
+    "framer-motion": "^12.4.10",
+    "react": "^19.0.0",
+    "typescript": "^5.8.2"
+  }
+}
