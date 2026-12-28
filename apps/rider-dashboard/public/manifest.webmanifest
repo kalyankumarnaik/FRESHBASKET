@@ -1,0 +1,9 @@
+{
+  "name": "FreshBasket Rider",
+  "short_name": "FB Rider",
+  "description": "Mobile-first FreshBasket rider delivery app with OTP confirmation and opt-in GPS controls.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FBF6",
+  "theme_color": "#218C4B"
+}
