@@ -1,0 +1,38 @@
+{
+  "name": "freshbasket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FreshBasket — Fresh from Farm. Fast to Home. Multi-city fresh fruits & vegetables quick-commerce platform.",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/* build && pnpm -r --filter ./apps/* build",
+    "build:packages": "pnpm -r --filter ./packages/* build",
+    "build:backend": "pnpm --filter @freshbasket/backend build",
+    "build:customer": "pnpm --filter @freshbasket/customer-web build",
+    "build:admin": "pnpm --filter @freshbasket/admin-dashboard build",
+    "build:warehouse": "pnpm --filter @freshbasket/warehouse-dashboard build",
+    "build:rider": "pnpm --filter @freshbasket/rider-dashboard build",
+    "dev:backend": "pnpm --filter @freshbasket/backend dev",
+    "dev:customer": "pnpm --filter @freshbasket/customer-web dev",
+    "dev:admin": "pnpm --filter @freshbasket/admin-dashboard dev",
+    "dev:warehouse": "pnpm --filter @freshbasket/warehouse-dashboard dev",
+    "dev:rider": "pnpm --filter @freshbasket/rider-dashboard dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm --filter @freshbasket/backend test",
+    "test:e2e": "pnpm --filter @freshbasket/backend test:e2e",
+    "db:generate": "pnpm --filter @freshbasket/backend db:generate",
+    "db:migrate": "pnpm --filter @freshbasket/backend db:migrate",
+    "db:push": "pnpm --filter @freshbasket/backend db:push",
+    "db:seed": "pnpm --filter @freshbasket/backend db:seed",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  }
+}
