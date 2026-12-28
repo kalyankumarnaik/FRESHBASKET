@@ -1,0 +1,11 @@
+@import "tailwindcss";
+body {
+  background: #F4F7F3;
+  color: #202820;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+.hub-card {
+  background: #fff;
+  border: 1px solid #DFE8DD;
+  border-radius: 1.25rem;
+}
