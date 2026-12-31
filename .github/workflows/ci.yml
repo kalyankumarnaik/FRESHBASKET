@@ -23,7 +23,7 @@ jobs:
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile --config.ignore-scripts=false
+        run: pnpm install --no-frozen-lockfile --allow-build=@prisma/client --allow-build=@prisma/engines --allow-build=prisma --allow-build=sharp --allow-build=msgpackr-extract --allow-build='!@scarf/scarf'
 
       - name: Generate Prisma client
         run: pnpm --filter @freshbasket/backend db:generate

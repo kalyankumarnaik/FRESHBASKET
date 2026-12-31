@@ -2,12 +2,10 @@ packages:
   - "apps/*"
   - "packages/*"
 
-onlyBuiltDependencies:
-  - "@prisma/client"
-  - "@prisma/engines"
-  - "prisma"
-  - "sharp"
-  - "msgpackr-extract"
-
-ignoredBuiltDependencies:
-  - "@scarf/scarf"
+allowBuilds:
+  "@prisma/client": true
+  "@prisma/engines": true
+  prisma: true
+  sharp: true
+  msgpackr-extract: true
+  "@scarf/scarf": false
