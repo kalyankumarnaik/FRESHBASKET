@@ -1,0 +1,603 @@
+﻿{
+    "generatedAt":  "2026-12-30T05:53:58.3016176Z",
+    "repository":  {
+                       "name":  "FRESHBASKET",
+                       "url":  "https://github.com/kalyankumarnaik/FRESHBASKET",
+                       "branch":  "main",
+                       "totalTrackedFiles":  184,
+                       "totalCommits":  129,
+                       "firstCommit":  "24ea0f3|2026-12-28 11:58:42 +0530|chore(workspace): initialize pnpm monorepo and shared tsconfig presets",
+                       "latestCommit":  "2be5fc0|2026-12-28 17:11:36 +0530|docs: add atomic PR and commit roadmap (#128)",
+                       "contributors":  [
+                                            "128\tKalyan Kumar Naik Ramavath",
+                                            "1\tRamavath kalyan kumar naik"
+                                        ]
+                   },
+    "codeMetrics":  {
+                        "nonEmptyCodeLOC":  12388,
+                        "nonEmptyDocsAndCILOC":  697,
+                        "totalNonEmptyCodeAndDocs":  13085,
+                        "totalRawLinesExclLockfile":  14741,
+                        "byPackage":  {
+                                          "apps/rider-dashboard":  {
+                                                                       "loc":  461,
+                                                                       "files":  10,
+                                                                       "bytes":  17981
+                                                                   },
+                                          "infra":  {
+                                                        "loc":  38,
+                                                        "files":  2,
+                                                        "bytes":  1090
+                                                    },
+                                          "apps/admin-dashboard":  {
+                                                                       "loc":  651,
+                                                                       "files":  12,
+                                                                       "bytes":  26681
+                                                                   },
+                                          "apps/backend":  {
+                                                               "loc":  6458,
+                                                               "files":  61,
+                                                               "bytes":  238098
+                                                           },
+                                          "packages/ui":  {
+                                                              "loc":  417,
+                                                              "files":  6,
+                                                              "bytes":  11151
+                                                          },
+                                          ".github":  {
+                                                          "loc":  30,
+                                                          "files":  1,
+                                                          "bytes":  854
+                                                      },
+                                          "packages/types":  {
+                                                                 "loc":  310,
+                                                                 "files":  3,
+                                                                 "bytes":  7875
+                                                             },
+                                          "root":  {
+                                                       "loc":  268,
+                                                       "files":  9,
+                                                       "bytes":  287859
+                                                   },
+                                          "packages/validation":  {
+                                                                      "loc":  141,
+                                                                      "files":  3,
+                                                                      "bytes":  5651
+                                                                  },
+                                          "packages/config":  {
+                                                                  "loc":  54,
+                                                                  "files":  4,
+                                                                  "bytes":  1243
+                                                              },
+                                          "docs":  {
+                                                       "loc":  532,
+                                                       "files":  13,
+                                                       "bytes":  47598
+                                                   },
+                                          "apps/customer-web":  {
+                                                                    "loc":  3816,
+                                                                    "files":  51,
+                                                                    "bytes":  15016197
+                                                                },
+                                          "apps/warehouse-dashboard":  {
+                                                                           "loc":  480,
+                                                                           "files":  9,
+                                                                           "bytes":  19897
+                                                                       }
+                                      },
+                        "byExtension":  {
+                                            ".example":  {
+                                                             "loc":  51,
+                                                             "files":  1
+                                                         },
+                                            ".prisma":  {
+                                                            "loc":  794,
+                                                            "files":  1
+                                                        },
+                                            ".gitignore":  {
+                                                               "loc":  33,
+                                                               "files":  1
+                                                           },
+                                            "(no-ext)":  {
+                                                             "loc":  17,
+                                                             "files":  1
+                                                         },
+                                            ".ts":  {
+                                                        "loc":  6133,
+                                                        "files":  71
+                                                    },
+                                            ".sql":  {
+                                                         "loc":  3,
+                                                         "files":  1
+                                                     },
+                                            ".json":  {
+                                                          "loc":  454,
+                                                          "files":  23
+                                                      },
+                                            ".yaml":  {
+                                                          "loc":  9,
+                                                          "files":  2
+                                                      },
+                                            ".md":  {
+                                                        "loc":  623,
+                                                        "files":  14
+                                                    },
+                                            ".prettierrc":  {
+                                                                "loc":  7,
+                                                                "files":  1
+                                                            },
+                                            ".yml":  {
+                                                         "loc":  65,
+                                                         "files":  2
+                                                     },
+                                            ".css":  {
+                                                         "loc":  82,
+                                                         "files":  4
+                                                     },
+                                            ".mjs":  {
+                                                         "loc":  30,
+                                                         "files":  5
+                                                     },
+                                            ".jpg":  {
+                                                         "loc":  0,
+                                                         "files":  26
+                                                     },
+                                            ".webmanifest":  {
+                                                                 "loc":  9,
+                                                                 "files":  1
+                                                             },
+                                            ".tsx":  {
+                                                         "loc":  5346,
+                                                         "files":  30
+                                                     }
+                                        }
+                    },
+    "architecture":  {
+                         "prismaModelCount":  36,
+                         "prismaModels":  [
+                                              "User",
+                                              "RefreshToken",
+                                              "CustomerProfile",
+                                              "City",
+                                              "DeliveryZone",
+                                              "Warehouse",
+                                              "Address",
+                                              "ProductCategory",
+                                              "Product",
+                                              "ProductVariant",
+                                              "ProductImage",
+                                              "Supplier",
+                                              "PurchaseOrder",
+                                              "PurchaseOrderItem",
+                                              "InventoryBatch",
+                                              "InventoryMovement",
+                                              "Cart",
+                                              "CartItem",
+                                              "WishlistItem",
+                                              "Order",
+                                              "OrderItem",
+                                              "OrderStatusHistory",
+                                              "Payment",
+                                              "Refund",
+                                              "Rider",
+                                              "Delivery",
+                                              "Coupon",
+                                              "CouponRedemption",
+                                              "PromotionalBanner",
+                                              "SubscriptionPlan",
+                                              "Subscription",
+                                              "SubscriptionItem",
+                                              "Review",
+                                              "Notification",
+                                              "SupportTicket",
+                                              "AuditLog"
+                                          ],
+                         "prismaEnumCount":  14,
+                         "prismaEnums":  [
+                                             "UserRole",
+                                             "OrderStatus",
+                                             "PaymentMethod",
+                                             "PaymentStatus",
+                                             "RefundStatus",
+                                             "DeliveryStatus",
+                                             "InventoryMovementType",
+                                             "QualityInspectionStatus",
+                                             "PurchaseOrderStatus",
+                                             "SubscriptionFrequency",
+                                             "SubscriptionStatus",
+                                             "DiscountType",
+                                             "SupportTicketStatus",
+                                             "SupportPriority"
+                                         ],
+                         "restEndpointCount":  73,
+                         "restEndpoints":  [
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/health",
+                                                   "controller":  "health.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/admin overview",
+                                                   "controller":  "admin.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/admin forecast",
+                                                   "controller":  "admin.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/admin customers",
+                                                   "controller":  "admin.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/admin audit-logs",
+                                                   "controller":  "admin.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/admin products",
+                                                   "controller":  "admin.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "PATCH",
+                                                   "path":  "/api/v1/admin products/:id/toggle",
+                                                   "controller":  "admin.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/admin coupons",
+                                                   "controller":  "admin.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/admin coupons",
+                                                   "controller":  "admin.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/assistant suggest",
+                                                   "controller":  "assistant.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/auth register",
+                                                   "controller":  "auth.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/auth login",
+                                                   "controller":  "auth.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/auth refresh",
+                                                   "controller":  "auth.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/auth logout",
+                                                   "controller":  "auth.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/auth me",
+                                                   "controller":  "auth.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/cart",
+                                                   "controller":  "cart.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/cart items",
+                                                   "controller":  "cart.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "PATCH",
+                                                   "path":  "/api/v1/cart items/:id",
+                                                   "controller":  "cart.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "DELETE",
+                                                   "path":  "/api/v1/cart items/:id",
+                                                   "controller":  "cart.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/cart coupon",
+                                                   "controller":  "cart.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "DELETE",
+                                                   "path":  "/api/v1/cart coupon",
+                                                   "controller":  "cart.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/categories",
+                                                   "controller":  "catalog.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/banners",
+                                                   "controller":  "catalog.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/products/suggestions",
+                                                   "controller":  "catalog.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/products",
+                                                   "controller":  "catalog.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/products/:slug",
+                                                   "controller":  "catalog.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/cities",
+                                                   "controller":  "cities.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/cities serviceability",
+                                                   "controller":  "cities.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/cities :slug/zones",
+                                                   "controller":  "cities.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/addresses",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/addresses",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "DELETE",
+                                                   "path":  "/api/v1/addresses/:id",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/wishlist",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/wishlist/toggle/:productId",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/reviews",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/notifications",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "PATCH",
+                                                   "path":  "/api/v1/notifications/:id/read",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/support/tickets",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/support/tickets",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/subscriptions/plans",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/subscriptions/my",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/subscriptions",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "PATCH",
+                                                   "path":  "/api/v1/subscriptions/:id/status",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/coupons/active",
+                                                   "controller":  "customer.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/inventory batches",
+                                                   "controller":  "inventory.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/inventory movements",
+                                                   "controller":  "inventory.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/inventory suppliers",
+                                                   "controller":  "inventory.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/inventory suppliers",
+                                                   "controller":  "inventory.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/inventory purchase-orders",
+                                                   "controller":  "inventory.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/inventory receive",
+                                                   "controller":  "inventory.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/inventory adjust",
+                                                   "controller":  "inventory.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/orders checkout",
+                                                   "controller":  "orders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/orders my",
+                                                   "controller":  "orders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/orders",
+                                                   "controller":  "orders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/orders :id",
+                                                   "controller":  "orders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/orders :id/cancel",
+                                                   "controller":  "orders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "PATCH",
+                                                   "path":  "/api/v1/orders :id/status",
+                                                   "controller":  "orders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/payments razorpay/:orderId/create",
+                                                   "controller":  "payments.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/payments razorpay/verify",
+                                                   "controller":  "payments.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/payments razorpay/webhook",
+                                                   "controller":  "payments.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/riders list",
+                                                   "controller":  "riders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/riders me",
+                                                   "controller":  "riders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "PATCH",
+                                                   "path":  "/api/v1/riders availability",
+                                                   "controller":  "riders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "PATCH",
+                                                   "path":  "/api/v1/riders location",
+                                                   "controller":  "riders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/riders deliveries/:deliveryId/pickup",
+                                                   "controller":  "riders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/riders deliveries/:deliveryId/complete",
+                                                   "controller":  "riders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/riders deliveries/:deliveryId/fail",
+                                                   "controller":  "riders.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/warehouse warehouses",
+                                                   "controller":  "warehouse.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "GET",
+                                                   "path":  "/api/v1/warehouse queue",
+                                                   "controller":  "warehouse.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/warehouse orders/:orderId/start-picking",
+                                                   "controller":  "warehouse.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "PATCH",
+                                                   "path":  "/api/v1/warehouse order-items/:itemId/pick",
+                                                   "controller":  "warehouse.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/warehouse orders/:orderId/pack",
+                                                   "controller":  "warehouse.controller.ts"
+                                               },
+                                               {
+                                                   "method":  "POST",
+                                                   "path":  "/api/v1/warehouse orders/:orderId/assign-rider",
+                                                   "controller":  "warehouse.controller.ts"
+                                               }
+                                           ],
+                         "imageAssetFiles":  26
+                     },
+    "testing":  {
+                    "backendUnitSpecCount":  7,
+                    "backendUnitSpecs":  [
+                                             "assistant.controller.spec.ts",
+                                             "auth.service.spec.ts",
+                                             "cart.service.spec.ts",
+                                             "catalog.service.spec.ts",
+                                             "inventory.service.spec.ts",
+                                             "orders.service.spec.ts",
+                                             "payments.service.spec.ts"
+                                         ],
+                    "e2eSpecCount":  2,
+                    "e2eSpecs":  [
+                                     "app.e2e-spec.ts",
+                                     "storefront.spec.ts"
+                                 ]
+                },
+    "externalMetadataRating":  {
+                                   "score":  null,
+                                   "note":  "No external Metadata Repo rating tool is installed in this environment; score is intentionally null rather than fabricated."
+                               }
+}
