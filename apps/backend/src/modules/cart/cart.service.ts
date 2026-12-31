@@ -2,10 +2,15 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { DiscountType } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 
+/**
+ * Persistent customer shopping cart service enforcing live batch stock limits,
+ * city-specific delivery thresholds, tax calculations, and coupon validation.
+ */
 @Injectable()
 export class CartService {
   constructor(private readonly prisma: PrismaService) {}
 
+  /** Fetches the user's cart or provisions an empty one if absent. */
   private async ensureCart(userId: string) {
     let cart = await this.prisma.cart.findUnique({ where: { userId } });
     if (!cart) {

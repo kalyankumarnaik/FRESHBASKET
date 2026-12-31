@@ -10,6 +10,11 @@ import * as crypto from 'crypto';
 import { PrismaService } from '../../prisma/prisma.service';
 import { EventsGateway } from '../../realtime/events.gateway';
 
+/**
+ * Manages Razorpay payment order creation, server-side HMAC-SHA256 signature
+ * verification, and webhook integrity checks. Never trusts frontend payment
+ * callbacks without validating the cryptographic digest on the server.
+ */
 @Injectable()
 export class PaymentsService {
   constructor(
@@ -18,6 +23,7 @@ export class PaymentsService {
     private readonly events: EventsGateway,
   ) {}
 
+  /** Creates a Razorpay order reference tied to an existing FreshBasket order. */
   async createRazorpayOrder(orderId: string, userId: string) {
     const order = await this.prisma.order.findFirst({ where: { id: orderId, userId } });
     if (!order) throw new NotFoundException('Order not found');

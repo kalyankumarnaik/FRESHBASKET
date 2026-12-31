@@ -17,6 +17,11 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { EventsGateway } from '../../realtime/events.gateway';
 import { NotificationQueueService } from '../../queues/notification-queue.service';
 
+/**
+ * Orchestrates order creation with FEFO (First Expired, First Out) batch stock
+ * reservation inside PostgreSQL transactions to prevent overselling under
+ * concurrent checkout requests, plus cancellations and lifecycle transitions.
+ */
 @Injectable()
 export class OrdersService {
   constructor(
@@ -25,16 +30,23 @@ export class OrdersService {
     private readonly notifications: NotificationQueueService,
   ) {}
 
+  /** Generates a human-readable order number scoped to the current calendar year. */
   private generateOrderNumber(): string {
     const year = new Date().getFullYear();
     const rand = crypto.randomInt(10000, 99999);
     return `FB-${year}-${rand}`;
   }
 
+  /** Generates a 4-digit delivery confirmation OTP using a CSPRNG. */
   private generateOtp(): string {
     return String(crypto.randomInt(1000, 9999));
   }
 
+  /**
+   * Executes transaction-safe checkout: resolves the city warehouse, validates
+   * minimum order & coupon rules, atomically reserves FEFO batches, logs
+   * immutable InventoryMovement entries, creates payment rows, and clears cart.
+   */
   async checkout(
     userId: string,
     input: {

@@ -11,10 +11,18 @@ import {
   UserRole,
 } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
+import * as crypto from 'crypto';
 
 const prisma = new PrismaClient();
 
-const SEED_DEV_PASSWORD = process.env.SEED_DEFAULT_PASSWORD || 'FreshBasket@123';
+/**
+ * Resolves the password applied to development seed accounts.
+ * Requires SEED_DEFAULT_PASSWORD when supplied, otherwise generates a one-time
+ * random value printed to stdout so no static credential exists in source code.
+ */
+const GENERATED_SEED_PASSWORD = !process.env.SEED_DEFAULT_PASSWORD;
+const SEED_DEV_PASSWORD =
+  process.env.SEED_DEFAULT_PASSWORD || crypto.randomBytes(12).toString('base64url');
 
 interface SeedProductDef {
   slug: string;
@@ -1405,7 +1413,12 @@ async function main() {
   }
 
   console.log('✅ Seed complete.');
-  console.log('   Dev Accounts (password from SEED_DEFAULT_PASSWORD or default):');
+  if (GENERATED_SEED_PASSWORD) {
+    console.log(`   Generated one-time dev password: ${SEED_DEV_PASSWORD}`);
+    console.log('   (Set SEED_DEFAULT_PASSWORD in .env to reuse a chosen local password.)');
+  } else {
+    console.log('   Dev accounts use SEED_DEFAULT_PASSWORD from your environment.');
+  }
   console.log('   - Admin:     admin@freshbasket.dev');
   console.log('   - Warehouse: warehouse@freshbasket.dev');
   console.log('   - Rider:     rider@freshbasket.dev');

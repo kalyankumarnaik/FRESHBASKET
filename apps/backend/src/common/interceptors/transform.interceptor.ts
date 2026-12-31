@@ -1,6 +1,10 @@
 import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common';
 import { map, Observable } from 'rxjs';
 
+/**
+ * Wraps successful REST responses in `{ success: true, data, timestamp }`
+ * while preserving pre-formatted paginated envelopes that include `meta`.
+ */
 @Injectable()
 export class TransformInterceptor<T> implements NestInterceptor<T, unknown> {
   intercept(_context: ExecutionContext, next: CallHandler<T>): Observable<unknown> {

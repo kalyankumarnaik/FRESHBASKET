@@ -19,10 +19,16 @@ export interface ProductQueryParams {
   limit?: number;
 }
 
+/**
+ * Read-only storefront catalogue service aggregating city-scoped warehouse
+ * batch stock, discount calculations, search suggestions, and verified
+ * Freshness Passport batch details.
+ */
 @Injectable()
 export class CatalogService {
   constructor(private readonly prisma: PrismaService) {}
 
+  /** Returns active product categories in display order with active SKU counts. */
   async listCategories() {
     return this.prisma.productCategory.findMany({
       where: { isActive: true },
