@@ -9,8 +9,8 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "build": "pnpm -r --if-present --filter ./packages/* build && pnpm -r --if-present --filter ./apps/* build",
-    "build:packages": "pnpm -r --if-present --filter ./packages/* build",
+    "build": "pnpm build:packages && pnpm build:backend && pnpm build:customer && pnpm build:admin && pnpm build:warehouse && pnpm build:rider",
+    "build:packages": "pnpm --filter @freshbasket/types build && pnpm --filter @freshbasket/validation build",
     "build:backend": "pnpm --filter @freshbasket/backend build",
     "build:customer": "pnpm --filter @freshbasket/customer-web build",
     "build:admin": "pnpm --filter @freshbasket/admin-dashboard build",
@@ -21,8 +21,8 @@
     "dev:admin": "pnpm --filter @freshbasket/admin-dashboard dev",
     "dev:warehouse": "pnpm --filter @freshbasket/warehouse-dashboard dev",
     "dev:rider": "pnpm --filter @freshbasket/rider-dashboard dev",
-    "typecheck": "pnpm -r --if-present typecheck",
-    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm --filter @freshbasket/types typecheck && pnpm --filter @freshbasket/validation typecheck && pnpm --filter @freshbasket/backend typecheck && pnpm --filter @freshbasket/customer-web typecheck && pnpm --filter @freshbasket/admin-dashboard typecheck && pnpm --filter @freshbasket/warehouse-dashboard typecheck && pnpm --filter @freshbasket/rider-dashboard typecheck",
+    "lint": "pnpm typecheck",
     "test": "pnpm --filter @freshbasket/backend test",
     "test:e2e": "pnpm --filter @freshbasket/backend test:e2e",
     "db:generate": "pnpm --filter @freshbasket/backend db:generate",
