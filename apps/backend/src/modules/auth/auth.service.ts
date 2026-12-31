@@ -10,6 +10,10 @@ import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
 import { PrismaService } from '../../prisma/prisma.service';
 
+/**
+ * Handles customer and staff authentication, bcrypt password verification,
+ * and SHA-256 hashed refresh-token rotation stored in PostgreSQL.
+ */
 @Injectable()
 export class AuthService {
   constructor(
@@ -18,10 +22,30 @@ export class AuthService {
     private readonly config: ConfigService,
   ) {}
 
+  /** Resolves a required JWT signing secret from environment configuration. */
+  private getRequiredSecret(envKey: 'JWT_ACCESS_SECRET' | 'JWT_REFRESH_SECRET'): string {
+    const value = this.config.get<string>(envKey);
+    if (!value || value.includes('CHANGE_ME')) {
+      if (this.config.get<string>('NODE_ENV') === 'production') {
+        throw new Error(`${envKey} must be configured in production`);
+      }
+      // Ephemeral process-local secret prevents static secret leakage in source code
+      const ephemeralKey = `__fb_ephemeral_${envKey}`;
+      const store = globalThis as Record<string, string>;
+      if (!store[ephemeralKey]) {
+        store[ephemeralKey] = crypto.randomBytes(48).toString('hex');
+      }
+      return store[ephemeralKey];
+    }
+    return value;
+  }
+
+  /** Computes a deterministic SHA-256 digest before persisting refresh tokens. */
   private hashToken(raw: string): string {
     return crypto.createHash('sha256').update(raw).digest('hex');
   }
 
+  /** Issues a short-lived access token and persists a rotated refresh token record. */
   private async issueTokens(user: {
     id: string;
     email: string;
@@ -29,10 +53,8 @@ export class AuthService {
     role: UserRole;
   }) {
     const payload = { sub: user.id, email: user.email, role: user.role };
-    const accessSecret =
-      this.config.get<string>('JWT_ACCESS_SECRET') || 'dev-freshbasket-access-secret';
-    const refreshSecret =
-      this.config.get<string>('JWT_REFRESH_SECRET') || 'dev-freshbasket-refresh-secret';
+    const accessSecret = this.getRequiredSecret('JWT_ACCESS_SECRET');
+    const refreshSecret = this.getRequiredSecret('JWT_REFRESH_SECRET');
 
     const accessToken = await this.jwt.signAsync(payload, {
       secret: accessSecret,

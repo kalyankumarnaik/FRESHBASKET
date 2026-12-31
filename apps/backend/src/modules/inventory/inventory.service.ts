@@ -2,10 +2,16 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { InventoryMovementType, QualityInspectionStatus } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 
+/**
+ * Manages FreshBasket-owned warehouse inventory using FEFO batch ordering and
+ * an append-only InventoryMovement ledger so every unit change has an audited
+ * reason, actor, and reference code.
+ */
 @Injectable()
 export class InventoryService {
   constructor(private readonly prisma: PrismaService) {}
 
+  /** Lists active inventory batches ordered by earliest expiry, optionally filtered to low stock. */
   async listBatches(warehouseId?: string, lowStockOnly = false) {
     const batches = await this.prisma.inventoryBatch.findMany({
       where: {

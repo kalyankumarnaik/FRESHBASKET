@@ -13,6 +13,10 @@ export interface NotificationJobPayload {
   metadata?: Record<string, unknown>;
 }
 
+/**
+ * Persists in-app notifications directly to PostgreSQL and optionally enqueues
+ * outbound jobs (email/SMS/WhatsApp) into BullMQ when Redis is enabled.
+ */
 @Injectable()
 export class NotificationQueueService implements OnModuleDestroy {
   private readonly logger = new Logger(NotificationQueueService.name);

@@ -4,6 +4,11 @@ import { UserRole } from '@prisma/client';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import { AuthenticatedUser } from '../decorators/current-user.decorator';
 
+/**
+ * Enforces @Roles() metadata on NestJS handlers and controllers.
+ * Routes without role metadata remain accessible to any authenticated user;
+ * SUPER_ADMIN bypasses granular role restrictions for operational recovery.
+ */
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
