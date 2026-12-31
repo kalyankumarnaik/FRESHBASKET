@@ -46,6 +46,10 @@ export function clearStoredTokens() {
   window.localStorage.removeItem('fb_refresh_token');
 }
 
+/**
+ * Typed HTTP client for FreshBasket storefront REST API requests.
+ * Automatically attaches bearer access tokens and surfaces structured errors.
+ */
 export async function apiFetch<T>(
   path: string,
   options: RequestInit = {},

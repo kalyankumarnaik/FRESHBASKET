@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
+import type { InventoryBatchRow } from '@/lib/ops-api';
 
-export function InventoryTable({ batches }: { batches: any[] }) {
+/** Displays active FEFO warehouse batches with an optional low-stock filter. */
+export function InventoryTable({ batches }: { batches: InventoryBatchRow[] }) {
   const [lowStockOnly, setLowStockOnly] = useState(false);
   const rows = lowStockOnly ? batches.filter((b) => b.isLowStock) : batches;
 

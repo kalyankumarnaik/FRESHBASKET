@@ -3,9 +3,10 @@
 import React, { useState } from 'react';
 import { ORDER_STATUS_LABELS, OrderStatus } from '@freshbasket/types';
 import { formatINR } from '@freshbasket/ui/utils';
+import type { AdminOrderRow } from '@/lib/ops-api';
 
 interface OrdersTableProps {
-  orders: any[];
+  orders: AdminOrderRow[];
   onUpdateStatus: (orderId: string, status: OrderStatus) => void;
 }
 

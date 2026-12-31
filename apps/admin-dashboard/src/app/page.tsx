@@ -19,8 +19,17 @@ import { AdminLogin } from '@/components/admin-login';
 import { KpiOverview, type OverviewData } from '@/components/kpi-overview';
 import { OrdersTable } from '@/components/orders-table';
 import { InventoryTable } from '@/components/inventory-table';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+import {
+  OPS_API_URL,
+  opsFetch,
+  type AdminOrderRow,
+  type AuditLogRow,
+  type CouponRow,
+  type CustomerRow,
+  type ForecastReport,
+  type InventoryBatchRow,
+  type SupplierRow,
+} from '@/lib/ops-api';
 
 type Tab = 'overview' | 'orders' | 'inventory' | 'suppliers' | 'coupons' | 'customers' | 'forecast' | 'audit';
 
@@ -28,13 +37,13 @@ export default function AdminDashboardPage() {
   const [token, setToken] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('overview');
   const [overview, setOverview] = useState<OverviewData | null>(null);
-  const [orders, setOrders] = useState<any[]>([]);
-  const [batches, setBatches] = useState<any[]>([]);
-  const [suppliers, setSuppliers] = useState<any[]>([]);
-  const [coupons, setCoupons] = useState<any[]>([]);
-  const [customers, setCustomers] = useState<any[]>([]);
-  const [forecast, setForecast] = useState<any | null>(null);
-  const [auditLogs, setAuditLogs] = useState<any[]>([]);
+  const [orders, setOrders] = useState<AdminOrderRow[]>([]);
+  const [batches, setBatches] = useState<InventoryBatchRow[]>([]);
+  const [suppliers, setSuppliers] = useState<SupplierRow[]>([]);
+  const [coupons, setCoupons] = useState<CouponRow[]>([]);
+  const [customers, setCustomers] = useState<CustomerRow[]>([]);
+  const [forecast, setForecast] = useState<ForecastReport | null>(null);
+  const [auditLogs, setAuditLogs] = useState<AuditLogRow[]>([]);
   const [statusMessage, setStatusMessage] = useState('');
 
   useEffect(() => {
@@ -43,19 +52,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   const authFetch = useCallback(
-    async (path: string, opts: RequestInit = {}) => {
-      const res = await fetch(`${API_URL}${path}`, {
-        ...opts,
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          ...(opts.headers as Record<string, string>),
-        },
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json?.message || 'Request failed');
-      return json.data;
-    },
+    <T,>(path: string, opts: RequestInit = {}) => opsFetch<T>(path, token, opts),
     [token],
   );
 
@@ -63,14 +60,14 @@ export default function AdminDashboardPage() {
     if (!token) return;
     try {
       const [ov, ord, bth, sup, cpn, cst, frc, aud] = await Promise.all([
-        authFetch('/admin/overview'),
-        authFetch('/orders'),
-        authFetch('/inventory/batches'),
-        authFetch('/inventory/suppliers'),
-        authFetch('/admin/coupons'),
-        authFetch('/admin/customers'),
-        authFetch('/admin/forecast'),
-        authFetch('/admin/audit-logs'),
+        authFetch<OverviewData>('/admin/overview'),
+        authFetch<AdminOrderRow[]>('/orders'),
+        authFetch<InventoryBatchRow[]>('/inventory/batches'),
+        authFetch<SupplierRow[]>('/inventory/suppliers'),
+        authFetch<CouponRow[]>('/admin/coupons'),
+        authFetch<CustomerRow[]>('/admin/customers'),
+        authFetch<ForecastReport>('/admin/forecast'),
+        authFetch<AuditLogRow[]>('/admin/audit-logs'),
       ]);
       setOverview(ov);
       setOrders(ord);
@@ -103,7 +100,7 @@ export default function AdminDashboardPage() {
   };
 
   if (!token) {
-    return <AdminLogin apiUrl={API_URL} onSuccess={setToken} />;
+    return <AdminLogin apiUrl={OPS_API_URL} onSuccess={setToken} />;
   }
 
   return (
@@ -256,7 +253,7 @@ export default function AdminDashboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EDF3EA]">
-                  {forecast.items.map((item: any) => (
+                  {forecast.items.map((item) => (
                     <tr key={item.productId}>
                       <td className="p-3.5 font-bold">{item.productName}</td>
                       <td className="p-3.5">{item.recordedUnits}</td>
