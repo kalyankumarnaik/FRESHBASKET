@@ -1,5 +1,10 @@
 # FreshBasket — Fresh from Farm. Fast to Home.
 
+[![FreshBasket CI](https://github.com/kalyankumarnaik/FRESHBASKET/actions/workflows/ci.yml/badge.svg)](https://github.com/kalyankumarnaik/FRESHBASKET/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-218C4B.svg)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-8BC34A.svg)](./CONTRIBUTING.md)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
+
 A complete, inventory-owned **fresh fruits and vegetables quick-commerce platform** built for **Guntur** and **Vijayawada, Andhra Pradesh**, architected for multi-city expansion.
 
 > **Business model:** FreshBasket purchases produce directly from partner farmers, wholesalers, and local agricultural markets, stores & inspects inventory inside its own fulfilment hubs, and delivers directly to customers via authorised riders (target **10–30 minutes**, depending on hub distance, stock availability, and rider capacity). It is **not** a third-party seller marketplace.
