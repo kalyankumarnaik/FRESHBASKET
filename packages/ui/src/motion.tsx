@@ -3,6 +3,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 
+/**
+ * GPU-friendly Motion primitives shared across FreshBasket web apps.
+ * Every component respects `prefers-reduced-motion` via `useReducedMotion()`
+ * and animates only transform/opacity properties to avoid layout thrashing.
+ */
 interface MotionBoxProps {
   children: React.ReactNode;
   className?: string;

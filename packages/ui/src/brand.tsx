@@ -10,6 +10,7 @@ interface FreshBasketLogoProps {
   inverted?: boolean;
 }
 
+/** Renders the FreshBasket brand emblem and wordmark across light and dark surfaces. */
 export function FreshBasketLogo({
   className,
   compact = false,
