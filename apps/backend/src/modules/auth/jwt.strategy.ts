@@ -24,7 +24,7 @@ function resolveAccessSecret(config: ConfigService): string {
   if (config.get<string>('NODE_ENV') === 'production') {
     throw new Error('JWT_ACCESS_SECRET must be configured in production');
   }
-  const store = globalThis as Record<string, string>;
+  const store = globalThis as unknown as Record<string, string>;
   if (!store.__fb_ephemeral_JWT_ACCESS_SECRET) {
     store.__fb_ephemeral_JWT_ACCESS_SECRET = crypto.randomBytes(48).toString('hex');
   }
