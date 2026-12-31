@@ -8,3 +8,6 @@ onlyBuiltDependencies:
   - "prisma"
   - "sharp"
   - "msgpackr-extract"
+
+ignoredBuiltDependencies:
+  - "@scarf/scarf"
