@@ -31,7 +31,7 @@ export class AuthService {
       }
       // Ephemeral process-local secret prevents static secret leakage in source code
       const ephemeralKey = `__fb_ephemeral_${envKey}`;
-      const store = globalThis as Record<string, string>;
+      const store = globalThis as unknown as Record<string, string>;
       if (!store[ephemeralKey]) {
         store[ephemeralKey] = crypto.randomBytes(48).toString('hex');
       }
